@@ -10,7 +10,8 @@ void main() {
     CarController cc = new CarController(cars);
 
 
-    new CarView("CarSim 1.0", cc,  cars);
+    CarView view = new CarView("CarSim 1.0", cc, cars);
+    cc.setObserver(view.drawPanel);
 //    call the TimeLoop
     TimeLoop timeLoop = new TimeLoop(cars, CarView.X, CarView.Y - 240);
     timeLoop.startTimer();

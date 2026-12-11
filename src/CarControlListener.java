@@ -8,5 +8,6 @@ public interface CarControlListener {
     void onStopEngine();
     void onTurboOn();
     void onTurboOff();
-
+    void onAddCar();
+    void onRemoveCar();
 }

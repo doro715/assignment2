@@ -28,20 +28,9 @@ public class TimeLoop {
 
 
     public void tick() {
-
         for (Car car : cars) {
             car.move();
-            int x = (int) Math.round(car.getX());
-            int y = (int) Math.round(car.getY());
-            if (x > width - 200 || y > height - 150 || x < 0 || y < 0) {
-                car.stopEngine();
-                car.turnLeft();
-                car.turnLeft();
-                int newX = Math.clamp(x, 0, width - 200);
-                int newY = Math.clamp(y, 0, height - 150);
-                car.setPosition(newX, newY);
-                car.startEngine();
-            }
+            car.bounceOffWalls(width - Config.CAR_WIDTH, height - Config.CAR_HEIGHT);
         }
     }
 }

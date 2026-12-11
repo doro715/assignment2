@@ -1,7 +1,4 @@
-import javax.imageio.ImageIO;
 import java.awt.*;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 
 public abstract class Car implements Moveable, CarObservable {
@@ -10,11 +7,10 @@ public abstract class Car implements Moveable, CarObservable {
     protected double currentSpeed;
     protected Color color;
     protected String modelName;
-    protected double x;
-    protected double y;
+    private double x;
+    private double y;
     private Direction direction;
     private final ArrayList<CarObserver> observers = new ArrayList<>();
-    private Image image;
 
     public enum Direction {
         NORTH, EAST, SOUTH, WEST
@@ -72,23 +68,11 @@ public abstract class Car implements Moveable, CarObservable {
     public Direction getDirection() {
         return direction;
     }
-    //load only one time of the files in pics
-    public Image getImage() {
-        if (image == null){
-            try (InputStream in = Car.class.getResourceAsStream("pics/" + modelName + ".jpg")) {
-                if (in != null) {
-                    image = ImageIO.read(in);
 
-                }
-            }
-            catch (
-                    IOException e
-            ){
-                e.printStackTrace();
-            }
-        }
-        return image;
+    public String getModelName() {
+        return modelName;
     }
+
     // Since Saab and Volvo have different bodies of speedFactor, Abstract methods
     // to be implemented by subclasses
     protected abstract double speedFactor();
@@ -128,6 +112,18 @@ public abstract class Car implements Moveable, CarObservable {
         this.x = x;
         this.y = y;
         notifyObservers();
+    }
+
+    public void bounceOffWalls(int maxX, int maxY) {
+        int px = (int) Math.round(x);
+        int py = (int) Math.round(y);
+        if (px > maxX || py > maxY || px < 0 || py < 0) {
+            stopEngine();
+            turnLeft();
+            turnLeft();
+            setPosition(Math.clamp(px, 0, maxX), Math.clamp(py, 0, maxY));
+            startEngine();
+        }
     }
 
     // Movement (moveable interface)

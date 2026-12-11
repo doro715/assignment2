@@ -13,6 +13,7 @@ import java.util.ArrayList;
 public class CarView extends JFrame {
     public static final int X = 800;
     public static final int Y = 800;
+    private int panel_height = Config.PANEL_HEIGHT;
 
     // The controller member
     private final CarControlListener listener;
@@ -35,11 +36,13 @@ public class CarView extends JFrame {
 
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
+    JButton addCar = new JButton("Add Car");
+    JButton removeCar = new JButton("Remove Car");
 
     // Constructor
     public CarView(String framename, CarControlListener listener, ArrayList<Car> cars) {
         this.listener = listener;
-        this.drawPanel = new DrawPanel(X, Y-240, cars);
+        this.drawPanel = new DrawPanel(X, Y-panel_height, cars);
         initComponents(framename);
     }
 
@@ -74,6 +77,8 @@ public class CarView extends JFrame {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+        controlPanel.add(addCar, 6);
+        controlPanel.add(removeCar, 7);
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -114,6 +119,12 @@ public class CarView extends JFrame {
         });
         turboOffButton.addActionListener(e -> {
             listener.onTurboOff();
+        });
+        addCar.addActionListener(e -> {
+            listener.onAddCar();
+        });
+        removeCar.addActionListener(e -> {
+            listener.onRemoveCar();
         });
 
 

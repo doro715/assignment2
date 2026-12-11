@@ -1,6 +1,6 @@
 import java.awt.*;
 
-public class Saab95 extends Car {
+public class Saab95 extends Car implements Turbo  {
     //    only Saab knew this
     private boolean turboOn;
 
